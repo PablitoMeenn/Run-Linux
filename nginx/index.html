@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Sitio de prueba de nginx en el notebook de Holograma.">
+	<meta name="color-scheme" content="dark">
+	<meta name="theme-color" content="#0b1020">
+	<title>NGINX by HOLOGRAMA</title>
+	<link rel="icon" href="icono.ico" type="image/x-icon">
+	<link rel="stylesheet" href="css/index.css">
+	<!-- particles.js v2.0.0 (MIT, github.com/VincentGarreau/particles.js), copia local para no depender de internet. -->
+	<script src="js/vendor/particles.min.js" defer></script>
+	<script src="js/app.js" defer></script>
+</head>
+
+<body>
+	<!-- Fondo animado de partículas: js/app.js lo inicializa (ver startParticles). -->
+	<div id="particles-js" aria-hidden="true"></div>
+
+	<header class="hero">
+		<!-- Logotipo animado: cada letra rebota con un retraso escalonado (ver .letter en css/index.css). -->
+		<h1 class="logo" aria-label="Holograma">
+			<span class="letter" aria-hidden="true">H</span><span class="letter" aria-hidden="true">o</span><span class="letter" aria-hidden="true">l</span><span class="letter" aria-hidden="true">o</span><span class="letter" aria-hidden="true">g</span><span class="letter" aria-hidden="true">r</span><span class="letter" aria-hidden="true">a</span><span class="letter" aria-hidden="true">m</span><span class="letter" aria-hidden="true">a</span>
+		</h1>
+		<p class="hero-title">¡Bienvenido a nginx!</p>
+		<p class="hero-text">Si ves esta página, el servidor web nginx está instalado y funcionando. Estás conectado a mi notebook y ves mi sitio web de prueba.</p>
+
+		<!-- Estado del servidor: js/app.js mide la latencia y lee la cabecera Server de nginx. -->
+		<div class="status" id="server-status" aria-live="polite">
+			<span class="status-dot" id="status-dot"></span>
+			<span id="status-text">Comprobando servidor…</span>
+		</div>
+		<dl class="status-details">
+			<div><dt>Host</dt><dd id="srv-host">—</dd></div>
+			<div><dt>Protocolo</dt><dd id="srv-protocol">—</dd></div>
+			<div><dt>Servidor</dt><dd id="srv-software">—</dd></div>
+			<div><dt>Latencia</dt><dd id="srv-latency">—</dd></div>
+			<div><dt>Hora local</dt><dd id="srv-clock">—</dd></div>
+		</dl>
+	</header>
+
+	<main class="grid">
+		<!-- Información de IP del visitante. -->
+		<section class="card card-wide" aria-labelledby="ip-title">
+			<div class="card-head">
+				<h2 id="ip-title">Tu conexión</h2>
+				<span class="chip" id="ip-source"></span>
+			</div>
+			<div id="ip-info" aria-live="polite" aria-busy="true">
+				<p class="muted">Cargando información de tu IP…</p>
+			</div>
+		</section>
+
+		<!-- Indicadores económicos de Chile (mindicador.cl). -->
+		<section class="card" aria-labelledby="eco-title">
+			<div class="card-head">
+				<h2 id="eco-title">Indicadores económicos</h2>
+				<span class="chip" id="eco-date"></span>
+			</div>
+			<div id="economic-indicators" aria-live="polite" aria-busy="true">
+				<p class="muted">Cargando indicadores económicos…</p>
+			</div>
+		</section>
+
+		<div class="stack">
+			<!-- Insignia de AbuseIPDB: muestra los reportes enviados por Fail2ban. -->
+			<section class="card" aria-labelledby="f2b-title">
+				<div class="card-head">
+					<h2 id="f2b-title">Bloqueos Fail2ban</h2>
+				</div>
+				<p class="muted">Las IP que intentan atacar este equipo se bloquean y se reportan a AbuseIPDB.</p>
+				<a class="badge" href="https://www.abuseipdb.com/user/91919" target="_blank" rel="noopener" title="AbuseIPDB es una lista negra de direcciones IP para administradores web">
+					<img src="https://www.abuseipdb.com/contributor/91919.svg" alt="Insignia de contribuyente de AbuseIPDB" width="461" height="66" loading="lazy">
+				</a>
+			</section>
+
+			<!-- Cuenta regresiva: se recalcula sola cada año (ver BIRTHDAY en js/app.js). -->
+			<section class="card" aria-labelledby="cd-title">
+				<div class="card-head">
+					<h2 id="cd-title">Días para mi cumpleaños</h2>
+					<span class="chip" id="cd-date"></span>
+				</div>
+				<div class="countdown" id="countdown">
+					<div class="countdown-item"><span id="days" class="countdown-value">00</span><span class="countdown-label">Días</span></div>
+					<div class="countdown-item"><span id="hours" class="countdown-value">00</span><span class="countdown-label">Horas</span></div>
+					<div class="countdown-item"><span id="minutes" class="countdown-value">00</span><span class="countdown-label">Min</span></div>
+					<div class="countdown-item"><span id="seconds" class="countdown-value">00</span><span class="countdown-label">Seg</span></div>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<footer class="footer">
+		Servido con nginx · <span id="year"></span> Holograma
+	</footer>
+</body>
+</html>
